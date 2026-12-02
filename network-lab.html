@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Weicheng.Zhang's networking and distributed computing coursework.">
+  <title>Network lab | Weicheng.Zhang</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Weicheng.Zhang</a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="index.html">Video experiment</a>
+      <a href="network-lab.html" aria-current="page">Network lab</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="wrap lab-intro" aria-labelledby="title">
+    <a class="back" href="index.html">← Video experiment</a>
+    <h1 id="title">Compare how pages load</h1>
+    <p class="intro">Both examples show the same captured frame and text. The browser gets those resources in two different ways.</p>
+  </section>
+  <section class="wrap examples" aria-label="Page versions">
+    <a class="example" href="examples/inline.html">
+      <span class="context">Inline</span>
+      <h2>One HTML response</h2>
+      <p>The layout and image are included in the page.</p>
+      <span class="example-open">Open the inline page <span aria-hidden="true">↗</span></span>
+    </a>
+    <a class="example" href="examples/split.html">
+      <span class="context">Separate files</span>
+      <h2>HTML, CSS and image</h2>
+      <p>The browser fetches the style sheet and image separately.</p>
+      <span class="example-open">Open the separate-files page <span aria-hidden="true">↗</span></span>
+    </a>
+  </section>
+  <section class="light" aria-labelledby="measure-heading">
+    <div class="wrap results">
+      <div>
+        <h2 id="measure-heading">Watch the requests</h2>
+        <ol>
+          <li>Open the browser's developer tools and select <strong>Network</strong>.</li>
+          <li>Enable <strong>Disable cache</strong>, then open each example and compare the requests.</li>
+          <li>Turn off Disable cache, load a page once, then reload to see which responses reuse a stored copy.</li>
+        </ol>
+        <p>These measurements are for the page resources served in the local Edge preview.</p>
+      </div>
+      <div class="result-table">
+        <table>
+          <caption>Cold load with the cache disabled</caption>
+          <thead><tr><th scope="col">Version</th><th scope="col">Requests</th><th scope="col">Body bytes</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Inline</th><td>1</td><td>50,359</td></tr>
+            <tr><th scope="row">Separate</th><td>3</td><td>38,084</td></tr>
+          </tbody>
+        </table>
+        <p class="table-note">The inline page saved two requests. Its response body was 12,275 bytes larger in this run.</p>
+      </div>
+    </div>
+  </section>
+  <section class="wrap host" aria-labelledby="host-heading">
+    <p class="context">Live GitHub Pages experiment</p>
+    <h2 id="host-heading">Same IP, different Host</h2>
+    <p>I sent two <code>HEAD /</code> requests to <code>185.199.111.153:80</code> in each of two trials and changed only the HTTP Host field.</p>
+    <div class="host-results">
+      <div><code>th4842.github.io</code><strong>301</strong><span>Redirects to the HTTPS homepage</span></div>
+      <div><code>185.199.111.153</code><strong>404</strong><span>The requested site was not found</span></div>
+    </div>
+    <details>
+      <summary>View the response headers</summary>
+      <pre>Host: th4842.github.io
+HTTP/1.1 301 Moved Permanently
+Location: https://th4842.github.io/
+
+Host: 185.199.111.153
+HTTP/1.1 404 Not Found</pre>
+    </details>
+  </section>
+</main>
+
+<footer class="site-footer"><div class="wrap"><span>CSI205TC coursework</span><a href="index.html">Weicheng.Zhang</a></div></footer>
+</body>
+</html>
